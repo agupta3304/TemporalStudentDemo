@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: temporal-student-worker
+  namespace: temporal-scaling1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: temporal-student-worker
+  template:
+    metadata:
+      labels:
+        app: temporal-student-worker
+    spec:
+      containers:
+      - name: temporal-worker
+        image: temporal-student-worker:latest
+        imagePullPolicy: Never
+        env:
+        - name: TEMPORAL_ADDRESS
+          value: temporal-frontend.temporal-scaling1.svc.cluster.local:7233
