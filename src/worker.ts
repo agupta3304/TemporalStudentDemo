@@ -41,7 +41,7 @@ async function runWorker() {
     const connection = await NativeConnection.connect({
 
         //address: "localhost:7233"
-        address: "127.0.0.1:7233"
+        address: process.env.TEMPORAL_ADDRESS || "127.0.0.1:7233"
 
     });
 
